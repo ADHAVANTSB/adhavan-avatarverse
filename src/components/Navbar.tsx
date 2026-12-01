@@ -55,7 +55,7 @@ const Navbar = () => {
   return (
     <>
       <header className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
+        <a href="#" className="navbar-title" data-cursor="disable">
           {profile.initials}
         </a>
         <a

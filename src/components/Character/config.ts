@@ -1,10 +1,14 @@
-import { characterAsset, environmentAsset } from "../../content/assets";
+import {
+  assetUrl,
+  characterAsset,
+  environmentAsset,
+} from "../../content/assets";
 
 export const characterConfig = {
   modelUrl: characterAsset,
   modelPassword: "MyCharacter12",
   environmentUrl: environmentAsset,
-  dracoPath: "/draco/",
+  dracoPath: assetUrl("draco/"),
   camera: {
     fov: 14.5,
     near: 0.1,

@@ -14,6 +14,7 @@ import {
 import setAnimations from "./utils/animationUtils";
 import { setProgress } from "../Loading";
 import { characterConfig } from "./config";
+import { assetUrl } from "../../content/assets";
 import {
   hasWebGLSupport,
   isLowPowerDevice,
@@ -302,10 +303,12 @@ const Scene = () => {
             <picture>
               <source
                 media="(max-width: 1024px)"
-                srcSet="/images/character/character-mobile.webp"
+                srcSet={assetUrl(
+                  "images/character/character-mobile.webp"
+                )}
               />
               <img
-                src="/images/character/character-desktop.webp"
+                src={assetUrl("images/character/character-desktop.webp")}
                 alt=""
                 width={1440}
                 height={900}

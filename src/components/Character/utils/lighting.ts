@@ -18,15 +18,13 @@ const setLighting = (scene: THREE.Scene) => {
   scene.add(pointLight);
 
   let environment: THREE.Texture | null = null;
-  new RGBELoader()
-    .setPath("/models/")
-    .load(characterConfig.environmentUrl.replace("/models/", ""), (texture) => {
-      texture.mapping = THREE.EquirectangularReflectionMapping;
-      scene.environment = texture;
-      scene.environmentIntensity = 0;
-      scene.environmentRotation.set(5.76, 85.85, 1);
-      environment = texture;
-    });
+  new RGBELoader().load(characterConfig.environmentUrl, (texture) => {
+    texture.mapping = THREE.EquirectangularReflectionMapping;
+    scene.environment = texture;
+    scene.environmentIntensity = 0;
+    scene.environmentRotation.set(5.76, 85.85, 1);
+    environment = texture;
+  });
 
   function setPointLight(screenLight: THREE.Object3D | null) {
     const material = (screenLight as THREE.Mesh | null)?.material as

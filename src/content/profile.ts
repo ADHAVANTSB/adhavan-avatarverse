@@ -1,3 +1,5 @@
+import { assetUrl } from "./assets";
+
 export const profile = {
   name: "Adhavan T S B",
   firstName: "ADHAVAN",
@@ -12,7 +14,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/adhavan-tsb/",
   linkedinLabel: "linkedin.com/in/adhavan-tsb",
   github: "https://github.com/ADHAVANTSB",
-  resume: "/Adhavan_TSB_Resume.pdf",
+  resume: assetUrl("Adhavan_TSB_Resume.pdf"),
   about:
     "I'm Adhavan, a developer who enjoys turning complex ideas into useful applications. I work across .NET, Angular, Azure and data engineering, and I like understanding how systems fit together. I graduated in Computer Science from Velammal Institute of Technology, Anna University in 2024 with a CGPA of 8.88. Since December 2024 I've been building healthcare products at TechStar Group, and I've volunteered with Bhumi Chennai since 2020.",
   education: {
