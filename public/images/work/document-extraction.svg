@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset="0.55" stop-color="#0a0e17"/>
+      <stop offset="1" stop-color="#131a2c"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#5eead4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#dbe7f2"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="170" cy="660" r="200" fill="#5eead4" opacity="0.12" filter="url(#glow)"/>
+  <circle cx="1050" cy="160" r="190" fill="#a78bfa" opacity="0.12" filter="url(#glow)"/>
+  <text x="80" y="86" font-family="Geist, Arial, sans-serif" font-size="12" letter-spacing="3" fill="#6f88a4">INTELLIGENT DOCUMENT PROCESSING</text>
+  <text x="80" y="132" font-family="Geist, Arial, sans-serif" font-size="38" font-weight="600" fill="#eef7ff">Document Extraction API</text>
+  <text x="80" y="160" font-family="Geist, Arial, sans-serif" font-size="14" fill="#8ba3bd">From scanned pages to structured, usable data.</text>
+  <rect x="80" y="204" width="420" height="500" rx="18" fill="#0c1523" stroke="#26344b"/>
+  <rect x="104" y="228" width="372" height="452" rx="8" fill="url(#paper)"/>
+  <rect x="132" y="258" width="150" height="12" rx="6" fill="#94a3b8"/>
+  <rect x="132" y="284" width="250" height="7" rx="3.5" fill="#cbd5e1"/>
+  <rect x="132" y="300" width="220" height="7" rx="3.5" fill="#cbd5e1"/>
+  <rect x="132" y="334" width="316" height="1" fill="#cbd5e1"/>
+  <text x="132" y="364" font-family="Geist, Arial, sans-serif" font-size="11" font-weight="700" fill="#475569">INVOICE</text>
+  <rect x="132" y="380" width="150" height="6" rx="3" fill="#e2e8f0"/>
+  <rect x="132" y="394" width="110" height="6" rx="3" fill="#e2e8f0"/>
+  <rect x="348" y="376" width="100" height="28" rx="5" fill="#e2e8f0"/>
+  <rect x="360" y="385" width="76" height="5" rx="2.5" fill="#94a3b8"/>
+  <rect x="360" y="394" width="48" height="4" rx="2" fill="#cbd5e1"/>
+  <g>
+    <rect x="132" y="434" width="316" height="26" rx="3" fill="#e2e8f0"/>
+    <rect x="132" y="470" width="316" height="24" rx="3" fill="#eef2f7"/>
+    <rect x="132" y="504" width="316" height="24" rx="3" fill="#eef2f7"/>
+    <rect x="132" y="538" width="316" height="24" rx="3" fill="#eef2f7"/>
+    <rect x="132" y="580" width="90" height="7" rx="3.5" fill="#cbd5e1"/>
+    <rect x="132" y="596" width="130" height="7" rx="3.5" fill="#cbd5e1"/>
+    <rect x="300" y="612" width="148" height="32" rx="5" fill="#0f766e"/>
+    <text x="374" y="633" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" font-weight="700" fill="#ecfeff">TOTAL  ₹ 42,500</text>
+  </g>
+  <rect x="104" y="228" width="372" height="452" rx="8" fill="none" stroke="#5eead4" stroke-opacity="0.5" stroke-dasharray="6 5"/>
+  <rect x="252" y="228" width="372" height="60" fill="url(#scan)" opacity="0.75"/>
+  <g fill="none" stroke="#14b8a6" stroke-width="2">
+    <rect x="126" y="356" width="180" height="26" rx="4"/>
+    <rect x="126" y="372" width="180" height="60" rx="4"/>
+    <rect x="344" y="372" width="112" height="36" rx="4"/>
+    <rect x="126" y="604" width="328" height="46" rx="4"/>
+  </g>
+  <rect x="126" y="356" width="180" height="18" rx="3" fill="#5eead4" opacity="0.18"/>
+  <path d="M530 454h56" stroke="#5eead4" stroke-width="3"/>
+  <path d="M576 446l12 8-12 8" fill="#5eead4"/>
+  <rect x="600" y="204" width="520" height="500" rx="18" fill="#0c1523" stroke="#26344b"/>
+  <rect x="600" y="204" width="520" height="48" rx="18" fill="#101d2c"/>
+  <rect x="600" y="234" width="520" height="18" fill="#101d2c"/>
+  <circle cx="626" cy="228" r="6" fill="#5eead4"/>
+  <text x="644" y="233" font-family="Geist, Arial, sans-serif" font-size="12" fill="#8ba3bd">POST /extract</text>
+  <rect x="1014" y="216" width="82" height="24" rx="12" fill="#12333a"/>
+  <text x="1055" y="232" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="10" fill="#5eead4">200 OK</text>
+  <text x="626" y="288" font-family="Geist, Arial, sans-serif" font-size="12" fill="#6f88a4">{</text>
+  <g font-family="'Cascadia Code', Consolas, monospace" font-size="13">
+    <text x="648" y="316" fill="#7dd3fc">"document_type"</text><text x="812" y="316" fill="#8ba3bd">: </text><text x="824" y="316" fill="#a7f3d0">"invoice"</text><text x="906" y="316" fill="#8ba3bd">,</text>
+    <text x="648" y="344" fill="#7dd3fc">"vendor"</text><text x="812" y="344" fill="#8ba3bd">: </text><text x="824" y="344" fill="#a7f3d0">"Northwind Traders"</text><text x="1006" y="344" fill="#8ba3bd">,</text>
+    <text x="648" y="372" fill="#7dd3fc">"invoice_number"</text><text x="812" y="372" fill="#8ba3bd">: </text><text x="824" y="372" fill="#a7f3d0">"INV-2026-0842"</text><text x="1006" y="372" fill="#8ba3bd">,</text>
+    <text x="648" y="400" fill="#7dd3fc">"invoice_date"</text><text x="812" y="400" fill="#8ba3bd">: </text><text x="824" y="400" fill="#a7f3d0">"2026-11-18"</text><text x="1006" y="400" fill="#8ba3bd">,</text>
+    <text x="648" y="428" fill="#7dd3fc">"currency"</text><text x="812" y="428" fill="#8ba3bd">: </text><text x="824" y="428" fill="#a7f3d0">"INR"</text><text x="906" y="428" fill="#8ba3bd">,</text>
+    <text x="648" y="456" fill="#7dd3fc">"total"</text><text x="812" y="456" fill="#8ba3bd">: </text><text x="824" y="456" fill="#fbbf24">42500.00</text><text x="930" y="456" fill="#8ba3bd">,</text>
+    <text x="648" y="484" fill="#7dd3fc">"line_items"</text><text x="812" y="484" fill="#8ba3bd">: [</text>
+    <text x="670" y="512" fill="#8ba3bd">{ </text><text x="686" y="512" fill="#7dd3fc">"description"</text><text x="812" y="512" fill="#8ba3bd">: </text><text x="824" y="512" fill="#a7f3d0">"Consultation"</text><text x="946" y="512" fill="#8ba3bd">, </text><text x="958" y="512" fill="#7dd3fc">"amount"</text><text x="1046" y="512" fill="#8ba3bd">: </text><text x="1058" y="512" fill="#fbbf24">25000</text><text x="1104" y="512" fill="#8ba3bd"> },</text>
+    <text x="670" y="540" fill="#8ba3bd">{ </text><text x="686" y="540" fill="#7dd3fc">"description"</text><text x="812" y="540" fill="#8ba3bd">: </text><text x="824" y="540" fill="#a7f3d0">"Support"</text><text x="914" y="540" fill="#8ba3bd">, </text><text x="926" y="540" fill="#7dd3fc">"amount"</text><text x="1014" y="540" fill="#8ba3bd">: </text><text x="1026" y="540" fill="#fbbf24">17500</text><text x="1072" y="540" fill="#8ba3bd"> }</text>
+    <text x="648" y="568" fill="#8ba3bd">]</text>
+    <text x="626" y="596" fill="#6f88a4">}</text>
+  </g>
+  <rect x="626" y="628" width="468" height="42" rx="9" fill="#0a1a22" stroke="#1f5a58"/>
+  <text x="644" y="654" font-family="Geist, Arial, sans-serif" font-size="11" fill="#7dd3c8">Confidence 0.97 · 4 fields extracted · 812 ms</text>
+  <rect x="80" y="732" width="150" height="30" rx="15" fill="#101d2c" stroke="#26344b"/>
+  <text x="155" y="751" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" fill="#8ba3bd">Python · FastAPI</text>
+  <rect x="242" y="732" width="230" height="30" rx="15" fill="#101d2c" stroke="#26344b"/>
+  <text x="357" y="751" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" fill="#8ba3bd">Azure Document Intelligence</text>
+</svg>

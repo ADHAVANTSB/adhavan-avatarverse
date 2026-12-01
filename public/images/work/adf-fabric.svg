@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07101e"/>
+      <stop offset="0.6" stop-color="#0a0e17"/>
+      <stop offset="1" stop-color="#0d1a2b"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="160" cy="120" r="190" fill="#3b82f6" opacity="0.14" filter="url(#glow)"/>
+  <circle cx="1040" cy="690" r="220" fill="#5eead4" opacity="0.13" filter="url(#glow)"/>
+  <g stroke="#22314a" stroke-width="1" opacity="0.55">
+    <path d="M0 100h1200M0 200h1200M0 300h1200M0 400h1200M0 500h1200M0 600h1200M0 700h1200"/>
+    <path d="M100 0v800M200 0v800M300 0v800M400 0v800M500 0v800M600 0v800M700 0v800M800 0v800M900 0v800M1000 0v800M1100 0v800"/>
+  </g>
+  <text x="80" y="86" font-family="Geist, Arial, sans-serif" font-size="12" letter-spacing="3" fill="#6f88a4">DATA ENGINEERING / MIGRATION</text>
+  <text x="80" y="132" font-family="Geist, Arial, sans-serif" font-size="38" font-weight="600" fill="#eef7ff">ADF to Microsoft Fabric</text>
+  <text x="80" y="160" font-family="Geist, Arial, sans-serif" font-size="14" fill="#8ba3bd">Assess pipelines, map dependencies, move the workload.</text>
+  <rect x="80" y="200" width="470" height="470" rx="18" fill="#0c1523" stroke="#26344b"/>
+  <rect x="100" y="220" width="430" height="42" rx="10" fill="#101d2c"/>
+  <circle cx="122" cy="241" r="8" fill="#3b82f6"/>
+  <text x="140" y="246" font-family="Geist, Arial, sans-serif" font-size="13" fill="#dbe9f5">Azure Data Factory</text>
+  <text x="500" y="246" text-anchor="end" font-family="Geist, Arial, sans-serif" font-size="10" fill="#6f88a4">SOURCE</text>
+  <g font-family="Geist, Arial, sans-serif">
+    <rect x="108" y="286" width="190" height="66" rx="10" fill="#111f31" stroke="#2a4361"/>
+    <text x="124" y="311" font-size="12" fill="#dbe9f5">On-prem SQL</text>
+    <text x="124" y="331" font-size="10" fill="#6f88a4">Patient records</text>
+    <rect x="108" y="372" width="190" height="66" rx="10" fill="#111f31" stroke="#2a4361"/>
+    <text x="124" y="397" font-size="12" fill="#dbe9f5">Blob Storage</text>
+    <text x="124" y="417" font-size="10" fill="#6f88a4">Documents, exports</text>
+    <rect x="108" y="458" width="190" height="66" rx="10" fill="#111f31" stroke="#2a4361"/>
+    <text x="124" y="483" font-size="12" fill="#dbe9f5">REST APIs</text>
+    <text x="124" y="503" font-size="10" fill="#6f88a4">Appointments</text>
+  </g>
+  <g>
+    <rect x="340" y="300" width="180" height="58" rx="10" fill="#132a44" stroke="#2f5f8f"/>
+    <text x="430" y="324" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="12" fill="#bfdbfe">Copy activities</text>
+    <text x="430" y="342" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="10" fill="#7ea6c9">12 pipelines</text>
+    <rect x="340" y="390" width="180" height="58" rx="10" fill="#132a44" stroke="#2f5f8f"/>
+    <text x="430" y="414" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="12" fill="#bfdbfe">Data flows</text>
+    <text x="430" y="432" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="10" fill="#7ea6c9">Transform &amp; join</text>
+    <rect x="340" y="480" width="180" height="58" rx="10" fill="#132a44" stroke="#2f5f8f"/>
+    <text x="430" y="504" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="12" fill="#bfdbfe">Triggers</text>
+    <text x="430" y="522" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="10" fill="#7ea6c9">Schedules &amp; events</text>
+  </g>
+  <g stroke="#3b82f6" stroke-width="2" fill="none" opacity="0.65">
+    <path d="M298 319h38M298 405h38M298 491h38"/>
+  </g>
+  <path d="M550 435h100" stroke="url(#flow)" stroke-width="3" stroke-dasharray="8 8"/>
+  <path d="M642 427l14 8-14 8" fill="#5eead4"/>
+  <circle cx="600" cy="435" r="30" fill="#0b1a22" stroke="#2b5d5d"/>
+  <path d="M590 435h20M600 425v20" stroke="#5eead4" stroke-width="2"/>
+  <rect x="670" y="200" width="450" height="470" rx="18" fill="#0c1523" stroke="#26344b"/>
+  <rect x="690" y="220" width="410" height="42" rx="10" fill="#101d2c"/>
+  <circle cx="712" cy="241" r="8" fill="#5eead4"/>
+  <text x="730" y="246" font-family="Geist, Arial, sans-serif" font-size="13" fill="#dbe9f5">Microsoft Fabric</text>
+  <text x="1080" y="246" text-anchor="end" font-family="Geist, Arial, sans-serif" font-size="10" fill="#6f88a4">TARGET</text>
+  <rect x="690" y="282" width="410" height="80" rx="12" fill="#0d2328" stroke="#1f5a58"/>
+  <text x="708" y="308" font-family="Geist, Arial, sans-serif" font-size="13" font-weight="600" fill="#a7f3e8">Lakehouse</text>
+  <text x="708" y="330" font-family="Geist, Arial, sans-serif" font-size="10" fill="#6f9c98">Bronze → Silver → Gold</text>
+  <g>
+    <rect x="708" y="342" width="110" height="8" rx="4" fill="#123f3d"/>
+    <rect x="708" y="342" width="84" height="8" rx="4" fill="#5eead4"/>
+    <rect x="830" y="342" width="110" height="8" rx="4" fill="#123f3d"/>
+    <rect x="830" y="342" width="58" height="8" rx="4" fill="#22d3ee"/>
+    <rect x="952" y="342" width="110" height="8" rx="4" fill="#123f3d"/>
+  </g>
+  <rect x="690" y="382" width="196" height="90" rx="12" fill="#111f31" stroke="#2a4361"/>
+  <text x="708" y="408" font-family="Geist, Arial, sans-serif" font-size="12" fill="#dbe9f5">Data pipelines</text>
+  <text x="708" y="428" font-family="Geist, Arial, sans-serif" font-size="10" fill="#6f88a4">Orchestrate loads</text>
+  <rect x="904" y="382" width="196" height="90" rx="12" fill="#111f31" stroke="#2a4361"/>
+  <text x="922" y="408" font-family="Geist, Arial, sans-serif" font-size="12" fill="#dbe9f5">Data warehouse</text>
+  <text x="922" y="428" font-family="Geist, Arial, sans-serif" font-size="10" fill="#6f88a4">Model &amp; serve</text>
+  <rect x="690" y="492" width="196" height="90" rx="12" fill="#111f31" stroke="#2a4361"/>
+  <text x="708" y="518" font-family="Geist, Arial, sans-serif" font-size="12" fill="#dbe9f5">Power BI</text>
+  <text x="708" y="538" font-family="Geist, Arial, sans-serif" font-size="10" fill="#6f88a4">Reporting layer</text>
+  <rect x="904" y="492" width="196" height="90" rx="12" fill="#111f31" stroke="#2a4361"/>
+  <text x="922" y="518" font-family="Geist, Arial, sans-serif" font-size="12" fill="#dbe9f5">Azure SQL</text>
+  <text x="922" y="538" font-family="Geist, Arial, sans-serif" font-size="10" fill="#6f88a4">Serving store</text>
+  <g stroke="#2b5d5d" stroke-width="2" fill="none" opacity="0.8">
+    <path d="M788 382v-8h206v8M788 472v20M1002 472v20"/>
+  </g>
+  <text x="80" y="728" font-family="Geist, Arial, sans-serif" font-size="12" fill="#6f88a4">Assessment</text>
+  <rect x="168" y="720" width="120" height="6" rx="3" fill="#1c4a5a"/>
+  <rect x="168" y="720" width="120" height="6" rx="3" fill="#5eead4"/>
+  <text x="316" y="728" font-family="Geist, Arial, sans-serif" font-size="12" fill="#6f88a4">Dependency mapping</text>
+  <rect x="476" y="720" width="120" height="6" rx="3" fill="#1c4a5a"/>
+  <rect x="476" y="720" width="92" height="6" rx="3" fill="#22d3ee"/>
+  <text x="624" y="728" font-family="Geist, Arial, sans-serif" font-size="12" fill="#6f88a4">Migration plan</text>
+  <rect x="742" y="720" width="120" height="6" rx="3" fill="#1c4a5a"/>
+  <rect x="742" y="720" width="64" height="6" rx="3" fill="#3b82f6"/>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f19"/>
+      <stop offset="0.6" stop-color="#0a0e17"/>
+      <stop offset="1" stop-color="#1a1424"/>
+    </linearGradient>
+    <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f3b45"/>
+      <stop offset="1" stop-color="#12222c"/>
+    </linearGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b2a45"/>
+      <stop offset="1" stop-color="#21182b"/>
+    </linearGradient>
+    <linearGradient id="p3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#25344b"/>
+      <stop offset="1" stop-color="#141d2c"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="150" cy="120" r="180" fill="#f472b6" opacity="0.12" filter="url(#glow)"/>
+  <circle cx="1060" cy="700" r="200" fill="#5eead4" opacity="0.1" filter="url(#glow)"/>
+  <text x="80" y="86" font-family="Geist, Arial, sans-serif" font-size="12" letter-spacing="3" fill="#6f88a4">FULL-STACK WEB APPLICATION</text>
+  <text x="80" y="132" font-family="Geist, Arial, sans-serif" font-size="38" font-weight="600" fill="#eef7ff">E-Commerce Storefront</text>
+  <text x="80" y="160" font-family="Geist, Arial, sans-serif" font-size="14" fill="#8ba3bd">Browse, filter and check out — backed by a real database.</text>
+  <g>
+    <text x="80" y="216" font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6f2fb">New arrivals</text>
+    <rect x="980" y="196" width="140" height="34" rx="17" fill="#101d2c" stroke="#26344b"/>
+    <text x="1050" y="218" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" fill="#8ba3bd">Sort: Featured</text>
+  </g>
+  <g>
+    <rect x="80" y="240" width="300" height="360" rx="16" fill="#101824" stroke="#26344b"/>
+    <rect x="80" y="240" width="300" height="210" rx="16" fill="url(#p1)"/>
+    <rect x="80" y="430" width="300" height="20" fill="url(#p1)"/>
+    <g>
+      <ellipse cx="230" cy="330" rx="70" ry="70" fill="#0b151d" stroke="#3d6470"/>
+      <ellipse cx="230" cy="330" rx="48" ry="48" fill="#122630" stroke="#5eead4" stroke-opacity="0.5"/>
+      <ellipse cx="230" cy="330" rx="26" ry="26" fill="#0b151d" stroke="#3d6470"/>
+      <path d="M160 300c-18 8-24 34-12 48" stroke="#5eead4" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M300 300c18 8 24 34 12 48" stroke="#5eead4" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+    <text x="104" y="486" font-family="Geist, Arial, sans-serif" font-size="11" letter-spacing="1.4" fill="#5eead4">AUDIO</text>
+    <text x="104" y="514" font-family="Geist, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6f2fb">Studio Headphones</text>
+    <text x="104" y="540" font-family="Geist, Arial, sans-serif" font-size="13" fill="#8ba3bd">Wireless · Over-ear</text>
+    <text x="104" y="574" font-family="Geist, Arial, sans-serif" font-size="18" font-weight="600" fill="#eaf7f5">₹ 8,499</text>
+    <rect x="296" y="552" width="60" height="34" rx="17" fill="#132a34" stroke="#23515a"/>
+    <text x="326" y="574" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" fill="#8ff3e4">Add</text>
+  </g>
+  <g>
+    <rect x="400" y="240" width="300" height="360" rx="16" fill="#101824" stroke="#26344b"/>
+    <rect x="400" y="240" width="300" height="210" rx="16" fill="url(#p2)"/>
+    <rect x="400" y="430" width="300" height="20" fill="url(#p2)"/>
+    <g>
+      <rect x="505" y="290" width="90" height="110" rx="24" fill="#160f1d" stroke="#8b5cf6" stroke-opacity="0.55"/>
+      <rect x="522" y="312" width="56" height="62" rx="10" fill="#2b1d3a"/>
+      <circle cx="550" cy="330" r="10" fill="#f472b6" opacity="0.8"/>
+      <path d="M550 370v14" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <text x="424" y="486" font-family="Geist, Arial, sans-serif" font-size="11" letter-spacing="1.4" fill="#f9a8d4">WEARABLE</text>
+    <text x="424" y="514" font-family="Geist, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6f2fb">Pulse Smartwatch</text>
+    <text x="424" y="540" font-family="Geist, Arial, sans-serif" font-size="13" fill="#8ba3bd">Fitness · AMOLED</text>
+    <text x="424" y="574" font-family="Geist, Arial, sans-serif" font-size="18" font-weight="600" fill="#eaf7f5">₹ 12,999</text>
+    <rect x="616" y="552" width="60" height="34" rx="17" fill="#132a34" stroke="#23515a"/>
+    <text x="646" y="574" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" fill="#8ff3e4">Add</text>
+  </g>
+  <g>
+    <rect x="720" y="240" width="300" height="360" rx="16" fill="#101824" stroke="#26344b"/>
+    <rect x="720" y="240" width="300" height="210" rx="16" fill="url(#p3)"/>
+    <rect x="720" y="430" width="300" height="20" fill="url(#p3)"/>
+    <g>
+      <path d="M810 360h120l-14 50h-92z" fill="#0d1722" stroke="#5b7fa3"/>
+      <path d="M846 360c0-30 48-30 48 0" fill="none" stroke="#5b7fa3" stroke-width="6"/>
+      <rect x="826" y="318" width="88" height="14" rx="7" fill="#0d1722" stroke="#5b7fa3"/>
+      <circle cx="870" cy="386" r="6" fill="#5eead4"/>
+    </g>
+    <text x="744" y="486" font-family="Geist, Arial, sans-serif" font-size="11" letter-spacing="1.4" fill="#93c5fd">BAGS</text>
+    <text x="744" y="514" font-family="Geist, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6f2fb">Everyday Tote</text>
+    <text x="744" y="540" font-family="Geist, Arial, sans-serif" font-size="13" fill="#8ba3bd">Canvas · 18L</text>
+    <text x="744" y="574" font-family="Geist, Arial, sans-serif" font-size="18" font-weight="600" fill="#eaf7f5">₹ 2,199</text>
+    <rect x="936" y="552" width="60" height="34" rx="17" fill="#132a34" stroke="#23515a"/>
+    <text x="966" y="574" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" fill="#8ff3e4">Add</text>
+  </g>
+  <rect x="80" y="632" width="940" height="82" rx="16" fill="#0c1523" stroke="#26344b"/>
+  <text x="104" y="664" font-family="Geist, Arial, sans-serif" font-size="12" letter-spacing="1.4" fill="#6f88a4">CART</text>
+  <text x="104" y="692" font-family="Geist, Arial, sans-serif" font-size="15" fill="#dbe9f5">2 items · Free delivery over ₹ 5,000</text>
+  <text x="884" y="688" text-anchor="end" font-family="Geist, Arial, sans-serif" font-size="20" font-weight="600" fill="#eaf7f5">₹ 21,498</text>
+  <rect x="908" y="662" width="88" height="34" rx="17" fill="#5eead4"/>
+  <text x="952" y="684" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" font-weight="700" fill="#06202a">Checkout</text>
+  <rect x="80" y="732" width="150" height="30" rx="15" fill="#101d2c" stroke="#26344b"/>
+  <text x="155" y="751" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" fill="#8ba3bd">REST API</text>
+  <rect x="242" y="732" width="190" height="30" rx="15" fill="#101d2c" stroke="#26344b"/>
+  <text x="337" y="751" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-size="11" fill="#8ba3bd">Database operations</text>
+</svg>
