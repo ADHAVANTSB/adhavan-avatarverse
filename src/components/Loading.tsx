@@ -1,57 +1,52 @@
 import { useEffect, useState } from "react";
+import Marquee from "react-fast-marquee";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
 
-import Marquee from "react-fast-marquee";
+type Phase = "loading" | "welcome" | "revealing";
 
 const Loading = ({ percent }: { percent: number }) => {
   const { setIsLoading } = useLoading();
-  const [loaded, setLoaded] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [clicked, setClicked] = useState(false);
+  const [phase, setPhase] = useState<Phase>("loading");
 
+  // Never let the brand moment hold the site hostage while 3D assets load.
   useEffect(() => {
-    if (percent < 100 || loaded) return;
-    const timer = setTimeout(() => setLoaded(true), 600);
+    const timer = setTimeout(() => {
+      setPhase((current) => (current === "loading" ? "welcome" : current));
+    }, 1400);
     return () => clearTimeout(timer);
-  }, [percent, loaded]);
+  }, []);
 
   useEffect(() => {
-    if (!loaded) return;
-    const timer = setTimeout(() => setIsLoaded(true), 1000);
+    if (percent < 100) return;
+    const timer = setTimeout(() => {
+      setPhase((current) => (current === "loading" ? "welcome" : current));
+    }, 500);
     return () => clearTimeout(timer);
-  }, [loaded]);
+  }, [percent]);
 
   useEffect(() => {
-    if (!isLoaded) return;
-    let cancelled = false;
-    let timer: ReturnType<typeof setTimeout>;
+    if (phase !== "welcome") return;
+    const timer = setTimeout(() => setPhase("revealing"), 250);
+    return () => clearTimeout(timer);
+  }, [phase]);
 
-    import("./utils/initialFX").then((module) => {
-      if (cancelled) return;
-      setClicked(true);
-      timer = setTimeout(() => {
-        if (module.initialFX) {
-          module.initialFX();
-        }
-        setIsLoading(false);
-      }, 900);
-    });
+  useEffect(() => {
+    if (phase !== "revealing") return;
+    const timer = setTimeout(() => setIsLoading(false), 650);
+    return () => clearTimeout(timer);
+  }, [phase, setIsLoading]);
 
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [isLoaded, setIsLoading]);
-
-  function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
-    const { currentTarget: target } = e;
+  function handleMouseMove(event: React.MouseEvent<HTMLElement>) {
+    const target = event.currentTarget;
     const rect = target.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    target.style.setProperty("--mouse-x", `${x}px`);
-    target.style.setProperty("--mouse-y", `${y}px`);
+    target.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+    target.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
   }
+
+  const loaded = phase !== "loading";
+  const clicked = phase === "revealing";
+  const shownPercent = Math.min(percent, 100);
 
   return (
     <>
@@ -59,7 +54,10 @@ const Loading = ({ percent }: { percent: number }) => {
         <a href="/#" className="loader-title" data-cursor="disable">
           AT
         </a>
-        <div className={`loaderGame ${clicked && "loader-out"}`}>
+        <div
+          className={`loaderGame ${clicked ? "loader-out" : ""}`}
+          aria-hidden="true"
+        >
           <div className="loaderGame-container">
             <div className="loaderGame-in">
               {[...Array(27)].map((_, index) => (
@@ -70,23 +68,31 @@ const Loading = ({ percent }: { percent: number }) => {
           </div>
         </div>
       </div>
-      <div className="loading-screen">
-        <div className="loading-marquee">
+      <div className={`loading-screen ${clicked ? "loading-screen-clicked" : ""}`}>
+        <div className="loading-cover" aria-hidden="true"></div>
+        <div className="loading-marquee" aria-hidden="true">
           <Marquee>
             <span> Full Stack Developer</span> <span>Data Engineer</span>
             <span> Full Stack Developer</span> <span>Data Engineer</span>
           </Marquee>
         </div>
         <div
-          className={`loading-wrap ${clicked && "loading-clicked"}`}
-          onMouseMove={(e) => handleMouseMove(e)}
+          className={`loading-wrap ${clicked ? "loading-clicked" : ""}`}
+          onMouseMove={handleMouseMove}
         >
           <div className="loading-hover"></div>
-          <div className={`loading-button ${loaded && "loading-complete"}`}>
-            <div className="loading-container">
+          <div className={`loading-button ${loaded ? "loading-complete" : ""}`}>
+            <div
+              className="loading-container"
+              role="progressbar"
+              aria-label="Loading portfolio"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={shownPercent}
+            >
               <div className="loading-content">
                 <div className="loading-content-in">
-                  Loading <span>{Math.min(percent, 100)}%</span>
+                  Loading <span>{shownPercent}%</span>
                 </div>
               </div>
               <div className="loading-box"></div>
@@ -104,24 +110,17 @@ const Loading = ({ percent }: { percent: number }) => {
 export default Loading;
 
 export const setProgress = (setLoading: (value: number) => void) => {
-  let percent: number = 0;
+  let percent = 0;
 
-  let interval = setInterval(() => {
+  const interval = setInterval(() => {
     if (percent <= 50) {
-      const rand = Math.round(Math.random() * 5);
-      percent = percent + rand;
-      setLoading(percent);
+      percent = Math.min(50, percent + Math.round(Math.random() * 5));
     } else {
-      clearInterval(interval);
-      interval = setInterval(() => {
-        percent = percent + Math.round(Math.random());
-        setLoading(percent);
-        if (percent > 91) {
-          clearInterval(interval);
-        }
-      }, 2000);
+      percent = Math.min(91, percent + Math.round(Math.random()));
     }
-  }, 100);
+    setLoading(percent);
+    if (percent >= 91) clearInterval(interval);
+  }, 180);
 
   function clear() {
     clearInterval(interval);
@@ -131,16 +130,17 @@ export const setProgress = (setLoading: (value: number) => void) => {
   function loaded() {
     return new Promise<number>((resolve) => {
       clearInterval(interval);
-      interval = setInterval(() => {
+      const progressTimer = setInterval(() => {
         if (percent < 100) {
           percent++;
           setLoading(percent);
         } else {
+          clearInterval(progressTimer);
           resolve(percent);
-          clearInterval(interval);
         }
       }, 2);
     });
   }
+
   return { loaded, percent, clear };
 };

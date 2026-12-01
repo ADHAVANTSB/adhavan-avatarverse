@@ -2,83 +2,97 @@ import * as THREE from "three";
 import { GLTF } from "three-stdlib";
 import { eyebrowBoneNames, typingBoneNames } from "../../../data/boneData";
 
+const isDev = import.meta.env.DEV;
+
 const setAnimations = (gltf: GLTF) => {
   const character = gltf.scene;
   const mixer = new THREE.AnimationMixer(character);
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
-  if (gltf.animations) {
-    const introClip = gltf.animations.find(
-      (clip) => clip.name === "introAnimation"
-    );
-    const introAction = mixer.clipAction(introClip!);
+  let blinkTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const introClip = THREE.AnimationClip.findByName(
+    gltf.animations,
+    "introAnimation"
+  );
+  if (introClip) {
+    const introAction = mixer.clipAction(introClip);
     introAction.setLoop(THREE.LoopOnce, 1);
     introAction.clampWhenFinished = true;
     introAction.play();
-    if (!reduceMotion) {
-      const clipNames = ["key1", "key2", "key5", "key6"];
-      clipNames.forEach((name) => {
-        const clip = THREE.AnimationClip.findByName(gltf.animations, name);
-        if (clip) {
-          const action = mixer?.clipAction(clip);
-          action!.play();
-          action!.timeScale = 1.2;
-        } else {
-          console.error(`Animation "${name}" not found`);
-        }
-      });
-      let typingAction: THREE.AnimationAction | null = null;
-      typingAction = createBoneAction(gltf, mixer, "typing", typingBoneNames);
-      if (typingAction) {
-        typingAction.enabled = true;
-        typingAction.play();
-        typingAction.timeScale = 1.2;
+  }
+
+  if (!reduceMotion) {
+    ["key1", "key2", "key5", "key6"].forEach((name) => {
+      const clip = THREE.AnimationClip.findByName(gltf.animations, name);
+      if (!clip) {
+        if (isDev) console.warn(`Animation "${name}" not found`);
+        return;
       }
+      const action = mixer.clipAction(clip);
+      action.play();
+      action.timeScale = 1.2;
+    });
+
+    const typingAction = createBoneAction(
+      gltf,
+      mixer,
+      "typing",
+      typingBoneNames
+    );
+    if (typingAction) {
+      typingAction.enabled = true;
+      typingAction.play();
+      typingAction.timeScale = 1.2;
     }
   }
+
   function startIntro() {
-    const introClip = gltf.animations.find(
-      (clip) => clip.name === "introAnimation"
+    const clip = THREE.AnimationClip.findByName(
+      gltf.animations,
+      "introAnimation"
     );
-    const introAction = mixer.clipAction(introClip!);
-    introAction.clampWhenFinished = true;
-    introAction.reset().play();
+    if (!clip) return;
+    const action = mixer.clipAction(clip);
+    action.clampWhenFinished = true;
+    action.reset().play();
     if (reduceMotion) return;
-    setTimeout(() => {
-      const blink = gltf.animations.find((clip) => clip.name === "Blink");
-      mixer.clipAction(blink!).play().fadeIn(0.5);
+    blinkTimer = setTimeout(() => {
+      const blinkClip = THREE.AnimationClip.findByName(
+        gltf.animations,
+        "Blink"
+      );
+      if (blinkClip) mixer.clipAction(blinkClip).play().fadeIn(0.5);
     }, 2500);
   }
-  function hover(gltf: GLTF, hoverDiv: HTMLDivElement) {
-    const eyeBrowUpAction = createBoneAction(
+
+  function hover(_gltf: GLTF, hoverDiv: HTMLDivElement) {
+    const eyebrowAction = createBoneAction(
       gltf,
       mixer,
       "browup",
       eyebrowBoneNames
     );
     let isHovering = false;
-    if (eyeBrowUpAction) {
-      eyeBrowUpAction.setLoop(THREE.LoopOnce, 1);
-      eyeBrowUpAction.clampWhenFinished = true;
-      eyeBrowUpAction.enabled = true;
+    if (eyebrowAction) {
+      eyebrowAction.setLoop(THREE.LoopOnce, 1);
+      eyebrowAction.clampWhenFinished = true;
+      eyebrowAction.enabled = true;
     }
     const onHoverFace = () => {
-      if (eyeBrowUpAction && !isHovering) {
-        isHovering = true;
-        eyeBrowUpAction.reset();
-        eyeBrowUpAction.enabled = true;
-        eyeBrowUpAction.setEffectiveWeight(4);
-        eyeBrowUpAction.fadeIn(0.5).play();
-      }
+      if (!eyebrowAction || isHovering) return;
+      isHovering = true;
+      eyebrowAction.reset();
+      eyebrowAction.enabled = true;
+      eyebrowAction.setEffectiveWeight(4);
+      eyebrowAction.fadeIn(0.5).play();
     };
     const onLeaveFace = () => {
-      if (eyeBrowUpAction && isHovering) {
-        isHovering = false;
-        eyeBrowUpAction.fadeOut(0.6);
-      }
+      if (!eyebrowAction || !isHovering) return;
+      isHovering = false;
+      eyebrowAction.fadeOut(0.6);
     };
-    if (!hoverDiv) return;
     hoverDiv.addEventListener("mouseenter", onHoverFace);
     hoverDiv.addEventListener("mouseleave", onLeaveFace);
     return () => {
@@ -86,7 +100,14 @@ const setAnimations = (gltf: GLTF) => {
       hoverDiv.removeEventListener("mouseleave", onLeaveFace);
     };
   }
-  return { mixer, startIntro, hover };
+
+  function dispose() {
+    clearTimeout(blinkTimer);
+    mixer.stopAllAction();
+    mixer.uncacheRoot(character);
+  }
+
+  return { mixer, startIntro, hover, dispose };
 };
 
 const createBoneAction = (
@@ -95,15 +116,14 @@ const createBoneAction = (
   clip: string,
   boneNames: string[]
 ): THREE.AnimationAction | null => {
-  const AnimationClip = THREE.AnimationClip.findByName(gltf.animations, clip);
-  if (!AnimationClip) {
-    console.error(`Animation "${clip}" not found in GLTF file.`);
+  const animationClip = THREE.AnimationClip.findByName(gltf.animations, clip);
+  if (!animationClip) {
+    if (import.meta.env.DEV) {
+      console.warn(`Animation "${clip}" not found in GLTF file.`);
+    }
     return null;
   }
-
-  const filteredClip = filterAnimationTracks(AnimationClip, boneNames);
-
-  return mixer.clipAction(filteredClip);
+  return mixer.clipAction(filterAnimationTracks(animationClip, boneNames));
 };
 
 const filterAnimationTracks = (
@@ -113,9 +133,8 @@ const filterAnimationTracks = (
   const filteredTracks = clip.tracks.filter((track) =>
     boneNames.some((boneName) => track.name.includes(boneName))
   );
-
   return new THREE.AnimationClip(
-    clip.name + "_filtered",
+    `${clip.name}_filtered`,
     clip.duration,
     filteredTracks
   );

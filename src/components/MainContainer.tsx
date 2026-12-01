@@ -1,4 +1,5 @@
-import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
+import { PropsWithChildren, useEffect, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import About from "./About";
 import Career from "./Career";
 import Contact from "./Contact";
@@ -6,11 +7,12 @@ import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
+import TechStack from "./TechStack";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
-import setSplitText from "./utils/splitText";
-
-const TechStack = lazy(() => import("./TechStack"));
+import setSplitText, { clearSplitText } from "./utils/splitText";
+import { initialFX } from "./utils/initialFX";
+import { smoother } from "./Navbar";
 
 const MainContainer = ({ children }: PropsWithChildren) => {
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
@@ -18,16 +20,39 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   );
 
   useEffect(() => {
+    initialFX();
+
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    let cancelled = false;
     const resizeHandler = () => {
-      setSplitText();
-      setIsDesktopView(window.innerWidth > 1024);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        setIsDesktopView(window.innerWidth > 1024);
+        setSplitText();
+        ScrollTrigger.refresh();
+      }, 150);
     };
-    resizeHandler();
-    window.addEventListener("resize", resizeHandler);
+
+    // Fonts change line breaks, so split only after they settle.
+    document.fonts.ready
+      .then(() => {
+        if (cancelled) return;
+        setSplitText();
+        smoother?.refresh();
+        ScrollTrigger.refresh();
+      })
+      .catch(() => {
+        if (!cancelled) setSplitText();
+      });
+    window.addEventListener("resize", resizeHandler, { passive: true });
+
     return () => {
+      cancelled = true;
+      clearTimeout(resizeTimer);
       window.removeEventListener("resize", resizeHandler);
+      clearSplitText();
     };
-  }, [isDesktopView]);
+  }, []);
 
   return (
     <div className="container-main">
@@ -43,11 +68,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <Career />
             <Work />
-            {isDesktopView && (
-              <Suspense fallback={<div>Loading....</div>}>
-                <TechStack />
-              </Suspense>
-            )}
+            {isDesktopView && <TechStack />}
             <Contact />
           </div>
         </div>

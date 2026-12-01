@@ -1,30 +1,80 @@
 import { useEffect, useRef } from "react";
-import "./styles/WhatIDo.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "./styles/WhatIDo.css";
+import { capabilities } from "../content/capabilities";
+
+type Capability = (typeof capabilities)[number];
+
+interface CardProps {
+  capability: Capability;
+  showTopBorder: boolean;
+  setRef: (element: HTMLDivElement | null) => void;
+}
+
+const CapabilityCard = ({ capability, showTopBorder, setRef }: CardProps) => (
+  <div className="what-content what-noTouch" ref={setRef}>
+    <div className="what-border1">
+      <svg height="100%" aria-hidden="true">
+        {showTopBorder && (
+          <line
+            x1="0"
+            y1="0"
+            x2="100%"
+            y2="0"
+            stroke="white"
+            strokeWidth="2"
+            strokeDasharray="6,6"
+          />
+        )}
+        <line
+          x1="0"
+          y1="100%"
+          x2="100%"
+          y2="100%"
+          stroke="white"
+          strokeWidth="2"
+          strokeDasharray="6,6"
+        />
+      </svg>
+    </div>
+    <div className="what-corner"></div>
+    <div className="what-content-in">
+      <h3>{capability.title}</h3>
+      <h4>{capability.subtitle}</h4>
+      <p>{capability.description}</p>
+      <h5>Skillset &amp; tools</h5>
+      <div className="what-content-flex">
+        {capability.tags.map((tag) => (
+          <div className="what-tags" key={tag}>
+            {tag}
+          </div>
+        ))}
+      </div>
+      <div className="what-arrow"></div>
+    </div>
+  </div>
+);
 
 const WhatIDo = () => {
-  const containerRef = useRef<(HTMLDivElement | null)[]>([]);
-  const setRef = (el: HTMLDivElement | null, index: number) => {
-    containerRef.current[index] = el;
-  };
+  const cards = useRef<(HTMLDivElement | null)[]>([]);
+
   useEffect(() => {
+    if (!ScrollTrigger.isTouch) return;
     const cleanups: Array<() => void> = [];
-    if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          const onClick = () => handleClick(container);
-          container.addEventListener("click", onClick);
-          cleanups.push(() => container.removeEventListener("click", onClick));
-        }
-      });
-    }
+    cards.current.forEach((card) => {
+      if (!card) return;
+      card.classList.remove("what-noTouch");
+      const onClick = () => toggleCard(card);
+      card.addEventListener("click", onClick);
+      cleanups.push(() => card.removeEventListener("click", onClick));
+    });
     return () => cleanups.forEach((cleanup) => cleanup());
   }, []);
+
   return (
-    <div className="whatIDO">
+    <section className="whatIDO" aria-labelledby="what-i-do-title">
       <div className="what-box">
-        <h2 className="title">
+        <h2 className="title" id="what-i-do-title">
           W<span className="hat-h2">HAT</span>
           <div>
             I<span className="do-h2"> DO</span>
@@ -33,7 +83,7 @@ const WhatIDo = () => {
       </div>
       <div className="what-box">
         <div className="what-box-in">
-          <div className="what-border2">
+          <div className="what-border2" aria-hidden="true">
             <svg width="100%">
               <line
                 x1="0"
@@ -55,114 +105,28 @@ const WhatIDo = () => {
               />
             </svg>
           </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 0)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="100%"
-                  y2="0"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-
-            <div className="what-content-in">
-              <h3>Full Stack Developer</h3>
-              <h4>Products from database to interface</h4>
-              <p>
-                I build end-to-end web applications with .NET and Angular —
-                secure APIs, clean data models and interfaces that feel
-                straightforward to use.
-              </p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">C#</div>
-                <div className="what-tags">.NET 8</div>
-                <div className="what-tags">ASP.NET Core</div>
-                <div className="what-tags">Angular</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">SQL Server</div>
-                <div className="what-tags">Entity Framework</div>
-                <div className="what-tags">JWT</div>
-              </div>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 1)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-            <div className="what-content-in">
-              <h3>Data Engineer</h3>
-              <h4>Pipelines, migration &amp; analytics</h4>
-              <p>
-                I work on data integration and migration — assessing Azure Data
-                Factory pipelines, moving workloads to Microsoft Fabric and
-                making data easier to report on.
-              </p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">Azure Data Factory</div>
-                <div className="what-tags">Microsoft Fabric</div>
-                <div className="what-tags">Azure SQL</div>
-                <div className="what-tags">Python</div>
-                <div className="what-tags">FastAPI</div>
-                <div className="what-tags">Azure Functions</div>
-                <div className="what-tags">Power BI</div>
-              </div>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
+          {capabilities.map((capability, index) => (
+            <CapabilityCard
+              key={capability.title}
+              capability={capability}
+              showTopBorder={index === 0}
+              setRef={(element) => (cards.current[index] = element)}
+            />
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
 export default WhatIDo;
 
-function handleClick(container: HTMLDivElement) {
-  container.classList.toggle("what-content-active");
-  container.classList.remove("what-sibling");
-  if (container.parentElement) {
-    const siblings = Array.from(container.parentElement.children);
-
-    siblings.forEach((sibling) => {
-      if (sibling !== container) {
-        sibling.classList.remove("what-content-active");
-        sibling.classList.toggle("what-sibling");
-      }
-    });
-  }
+function toggleCard(card: HTMLDivElement) {
+  card.classList.toggle("what-content-active");
+  card.classList.remove("what-sibling");
+  card.parentElement?.querySelectorAll(".what-content").forEach((sibling) => {
+    if (sibling === card) return;
+    sibling.classList.remove("what-content-active");
+    sibling.classList.add("what-sibling");
+  });
 }

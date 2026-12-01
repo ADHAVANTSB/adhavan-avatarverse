@@ -2,72 +2,80 @@ import * as THREE from "three";
 import { DRACOLoader, GLTF, GLTFLoader } from "three-stdlib";
 import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
 import { decryptFile } from "./decrypt";
+import { characterConfig } from "../config";
 
-const setCharacter = (
+const recolor = (mesh: THREE.Mesh, color: string) => {
+  if (Array.isArray(mesh.material)) return;
+  const material = mesh.material.clone() as THREE.MeshStandardMaterial;
+  material.color = new THREE.Color(color);
+  mesh.material = material;
+};
+
+const createCharacterLoader = (
   renderer: THREE.WebGLRenderer,
   scene: THREE.Scene,
   camera: THREE.PerspectiveCamera
 ) => {
   const loader = new GLTFLoader();
   const dracoLoader = new DRACOLoader();
-  dracoLoader.setDecoderPath("/draco/");
+  dracoLoader.setDecoderPath(characterConfig.dracoPath);
   loader.setDRACOLoader(dracoLoader);
 
   const loadCharacter = async () => {
-    const encryptedBlob = await decryptFile(
-      "/models/character.enc?v=2",
-      "MyCharacter12"
+    const encryptedBuffer = await decryptFile(
+      characterConfig.modelUrl,
+      characterConfig.modelPassword
     );
-    const blobUrl = URL.createObjectURL(new Blob([encryptedBlob]));
+    const blobUrl = URL.createObjectURL(new Blob([encryptedBuffer]));
 
-    return new Promise<GLTF | null>((resolve, reject) => {
-      let character: THREE.Object3D;
-      loader.load(
-        blobUrl,
-        async (gltf) => {
-          character = gltf.scene;
-          await renderer.compileAsync(character, camera, scene);
-          character.traverse((child) => {
-            const mesh = child as THREE.Mesh;
-            if (!mesh.isMesh) return;
+    try {
+      return await new Promise<GLTF>((resolve, reject) => {
+        loader.load(
+          blobUrl,
+          async (gltf) => {
+            const character = gltf.scene;
+            await renderer.compileAsync(character, camera, scene);
+            character.traverse((child) => {
+              const mesh = child as THREE.Mesh;
+              if (!mesh.isMesh) return;
 
-            // Change clothing colors to match site theme
-            if (mesh.material) {
-              if (mesh.name === "BODY.SHIRT") { // The shirt mesh
-                const newMat = (mesh.material as THREE.Material).clone() as THREE.MeshStandardMaterial;
-                newMat.color = new THREE.Color("#8B4513");
-                mesh.material = newMat;
+              if (mesh.name === "BODY.SHIRT") {
+                recolor(mesh, characterConfig.colors.shirt);
               } else if (mesh.name === "Pant") {
-                const newMat = (mesh.material as THREE.Material).clone() as THREE.MeshStandardMaterial;
-                newMat.color = new THREE.Color("#000000");
-                mesh.material = newMat;
+                recolor(mesh, characterConfig.colors.trousers);
               }
+
+              mesh.castShadow = true;
+              mesh.receiveShadow = true;
+              mesh.frustumCulled = true;
+            });
+
+            setCharTimeline(character, camera);
+            setAllTimeline();
+
+            const rightFoot = character.getObjectByName("footR");
+            const leftFoot = character.getObjectByName("footL");
+            if (rightFoot) rightFoot.position.y = characterConfig.feetHeight;
+            if (leftFoot) leftFoot.position.y = characterConfig.feetHeight;
+
+            resolve(gltf);
+          },
+          undefined,
+          (error) => {
+            if (import.meta.env.DEV) {
+              console.error("Character model failed to load", error);
             }
-
-            mesh.castShadow = true;
-            mesh.receiveShadow = true;
-            mesh.frustumCulled = true;
-          });
-          resolve(gltf);
-          setCharTimeline(character, camera);
-          setAllTimeline();
-          character!.getObjectByName("footR")!.position.y = 3.36;
-          character!.getObjectByName("footL")!.position.y = 3.36;
-
-          // Monitor scale is handled by GsapScroll.ts animations
-
-          dracoLoader.dispose();
-        },
-        undefined,
-        (error) => {
-          console.error("Error loading GLTF model:", error);
-          reject(error);
-        }
-      );
-    });
+            reject(error);
+          }
+        );
+      });
+    } finally {
+      URL.revokeObjectURL(blobUrl);
+      dracoLoader.dispose();
+    }
   };
 
   return { loadCharacter };
 };
 
-export default setCharacter;
+export default createCharacterLoader;

@@ -4,9 +4,10 @@ import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import "./styles/Navbar.css";
+import { navigation, profile } from "../content/profile";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+export let smoother: ScrollSmoother | undefined;
 
 const Navbar = () => {
   useEffect(() => {
@@ -27,59 +28,61 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    const links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          const elem = e.currentTarget as HTMLAnchorElement;
-          const section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      });
-    });
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
+    const onLinkClick = (event: Event) => {
+      if (window.innerWidth <= 1024) return;
+      const link = event.currentTarget as HTMLAnchorElement;
+      const section = link.getAttribute("data-href");
+      if (!section) return;
+      event.preventDefault();
+      smoother?.scrollTo(section, true, "top top");
+    };
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>(".header ul a")
+    );
+    links.forEach((link) => link.addEventListener("click", onLinkClick));
+
+    const onResize = () => ScrollSmoother.refresh(true);
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      links.forEach((link) => link.removeEventListener("click", onLinkClick));
+      window.removeEventListener("resize", onResize);
+      smoother?.kill();
+      smoother = undefined;
+    };
   }, []);
+
   return (
     <>
-      <div className="header">
+      <header className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          AT
+          {profile.initials}
         </a>
         <a
-          href="https://www.linkedin.com/in/adhavan-tsb/"
+          href={profile.linkedin}
           className="navbar-connect"
           data-cursor="disable"
           target="_blank"
           rel="noreferrer"
         >
-          linkedin.com/in/adhavan-tsb
+          {profile.linkedinLabel}
         </a>
-        <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
-        </ul>
-      </div>
+        <nav aria-label="Primary">
+          <ul>
+            {navigation.map((item) => (
+              <li key={item.href}>
+                <a data-href={item.href} href={item.href}>
+                  <HoverLinks text={item.label} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
 
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
-      <div className="nav-fade"></div>
+      <div className="landing-circle1" aria-hidden="true"></div>
+      <div className="landing-circle2" aria-hidden="true"></div>
+      <div className="nav-fade" aria-hidden="true"></div>
     </>
   );
 };

@@ -1,27 +1,32 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
+import { profile, socials } from "../content/profile";
 
 const Contact = () => {
   return (
-    <div className="contact-section section-container" id="contact">
+    <section
+      className="contact-section section-container"
+      id="contact"
+      aria-labelledby="contact-title"
+    >
       <div className="contact-container">
-        <h3>Contact</h3>
+        <h3 id="contact-title">Contact</h3>
         <div className="contact-flex">
           <div className="contact-box">
             <h4>Connect</h4>
             <p>
-              <a href="mailto:adhavan955@gmail.com" data-cursor="disable">
-                adhavan955@gmail.com
+              <a href={`mailto:${profile.email}`} data-cursor="disable">
+                {profile.email}
               </a>
             </p>
             <p>
-              <a href="tel:+917358417698" data-cursor="disable">
-                +91 73584 17698
+              <a href={profile.phoneHref} data-cursor="disable">
+                {profile.phone}
               </a>
             </p>
             <p>
               <a
-                href="https://www.linkedin.com/in/adhavan-tsb/"
+                href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="disable"
@@ -29,47 +34,36 @@ const Contact = () => {
                 LinkedIn — adhavan-tsb
               </a>
             </p>
-            <p>Chennai, Tamil Nadu, India</p>
+            <p>{profile.location}</p>
             <h4>Education</h4>
             <p>
-              B.E. Computer Science &amp; Engineering
+              {profile.education.degree}
               <br />
-              Velammal Institute of Technology, Anna University
+              {profile.education.institution}
               <br />
-              2020–2024 · CGPA 8.88
+              {profile.education.period} · {profile.education.grade}
             </p>
           </div>
+
           <div className="contact-box">
             <h4>Social</h4>
-            <a
-              href="https://github.com/ADHAVANTSB"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              GitHub <MdArrowOutward />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/adhavan-tsb/"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              LinkedIn <MdArrowOutward />
-            </a>
-            <a
-              href="mailto:adhavan955@gmail.com"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Email <MdArrowOutward />
-            </a>
+            {socials.map((social) => (
+              <a
+                key={social.id}
+                href={social.href}
+                target={social.id === "email" ? undefined : "_blank"}
+                rel={social.id === "email" ? undefined : "noreferrer"}
+                data-cursor="disable"
+                className="contact-social"
+              >
+                {social.label} <MdArrowOutward />
+              </a>
+            ))}
           </div>
+
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Adhavan T S B</span>
+              Designed and Developed <br /> by <span>{profile.name}</span>
             </h2>
             <h5>
               <MdCopyright /> 2026
@@ -77,7 +71,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
